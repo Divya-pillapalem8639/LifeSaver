@@ -2,22 +2,63 @@
 const donorForm = document.getElementById("donorForm");
 
 if (donorForm) {
-    donorForm.addEventListener("submit", function (event) {
+    donorForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        const age = Number(document.getElementById("age").value);
         const message = document.getElementById("formMessage");
 
-        if (age < 18 || age > 65) {
-            message.textContent = "Please enter an age between 18 and 65.";
+        const donorData = {
+            name: document.getElementById("fullName").value.trim(),
+            age: Number(document.getElementById("age").value),
+            gender: document.getElementById("gender").value,
+            blood_group: document.getElementById("bloodGroup").value,
+            phone: document.getElementById("phone").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            city: document.getElementById("city").value.trim(),
+            address: document.getElementById("address").value.trim(),
+            availability: document.getElementById("availability").checked
+        };
+
+        // Frontend age validation
+        if (donorData.age < 18 || donorData.age > 65) {
+            message.textContent =
+                "Please enter an age between 18 and 65.";
             message.style.color = "red";
             return;
         }
 
-        message.textContent =
-            "Frontend validation successful! Backend integration is coming next.";
+        message.textContent = "Registering donor...";
+        message.style.color = "blue";
 
-        message.style.color = "green";
+        try {
+            const response = await fetch(
+                "http://127.0.0.1:5000/api/donors",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(donorData)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Registration failed");
+            }
+
+            message.textContent =
+                result.message + " Your donor ID is " + result.donor_id;
+
+            message.style.color = "green";
+
+            donorForm.reset();
+
+        } catch (error) {
+            message.textContent = error.message;
+            message.style.color = "red";
+        }
     });
 }
 
@@ -43,6 +84,7 @@ if (availabilityToggle && availabilityText) {
 
     });
 }
+
 
 // Demo logout interaction
 

@@ -19,3 +19,20 @@ venv/
 # OS
 Thumbs.db
 .DS_Store
+# Terraform generated files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.backup
+
+# Python generated files
+.venv/
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+.env.*
+!.env.example

@@ -21,7 +21,7 @@ if (loginForm) {
         }
 
         message.textContent =
-            "Form validation successful. Backend authentication will be implemented next.";
+            "Donor registered successfully. Your donor ID is 1";
 
         message.style.color = "green";
     });
