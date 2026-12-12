@@ -1,35 +1,7 @@
-
-const donors = [
-    {
-        name: "Sample Donor 1",
-        bloodGroup: "O+",
-        city: "Vijayawada",
-        available: true
-    },
-    {
-        name: "Sample Donor 2",
-        bloodGroup: "A+",
-        city: "Guntur",
-        available: true
-    },
-    {
-        name: "Sample Donor 3",
-        bloodGroup: "B+",
-        city: "Vijayawada",
-        available: false
-    },
-    {
-        name: "Sample Donor 4",
-        bloodGroup: "O+",
-        city: "Vijayawada",
-        available: true
-    }
-];
-
 const searchForm = document.getElementById("searchForm");
 
 if (searchForm) {
-    searchForm.addEventListener("submit", function(event) {
+    searchForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const bloodGroup =
@@ -38,35 +10,67 @@ if (searchForm) {
         const city =
             document.getElementById("searchCity").value.trim();
 
-        const results = donors.filter(donor =>
-            donor.bloodGroup === bloodGroup &&
-            donor.city.toLowerCase() === city.toLowerCase()
-        );
+        const message =
+            document.getElementById("searchMessage");
 
         const resultsContainer =
             document.getElementById("donorResults");
 
-        const message =
-            document.getElementById("searchMessage");
+        message.textContent = "Searching donors...";
+        message.style.color = "blue";
+        resultsContainer.replaceChildren();
 
-        if (results.length === 0) {
-            resultsContainer.textContent = "No matching sample donors found.";
-            message.textContent = "Try another blood group or city.";
-            return;
+        try {
+            const params = new URLSearchParams({
+                blood_group: bloodGroup,
+                city: city
+            });
+
+            const response = await fetch(
+                `http://127.0.0.1:5000/api/donors?${params.toString()}`
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Search failed");
+            }
+
+            if (result.donors.length === 0) {
+                message.textContent = "No matching donors found.";
+                message.style.color = "red";
+                resultsContainer.textContent =
+                    "Try another blood group or city.";
+                return;
+            }
+
+            message.textContent =
+                `${result.total_donors} matching donor(s) found.`;
+            message.style.color = "green";
+
+            result.donors.forEach(donor => {
+                const card = document.createElement("article");
+                card.className = "donor-card";
+
+                const heading = document.createElement("h3");
+                heading.textContent = `${donor.blood_group} Donor`;
+
+                const name = document.createElement("p");
+                name.textContent = `Name: ${donor.name}`;
+
+                const age = document.createElement("p");
+                age.textContent = `Age: ${donor.age}`;
+
+                const donorCity = document.createElement("p");
+                donorCity.textContent = `City: ${donor.city}`;
+
+                card.append(heading, name, age, donorCity);
+                resultsContainer.appendChild(card);
+            });
+
+        } catch (error) {
+            message.textContent = error.message;
+            message.style.color = "red";
         }
-
-        message.textContent =
-            `${results.length} matching sample donor(s) found.`;
-
-        resultsContainer.innerHTML = results.map(donor => `
-            <article class="donor-card">
-                <h3>${donor.bloodGroup} Donor</h3>
-                <p>${donor.name}</p>
-                <p>City: ${donor.city}</p>
-                <span class="availability-status">
-                    ${donor.available ? "Available" : "Currently unavailable"}
-                </span>
-            </article>
-        `).join("");
     });
 }
