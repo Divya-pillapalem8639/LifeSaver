@@ -33,10 +33,10 @@ class Donor(db.Model):
         default=True
     )
 
-    created_at = db.Column(
-    db.TIMESTAMP,
-    nullable=True,
-    server_default=db.func.current_timestamp()
+        created_at = db.Column(
+        db.TIMESTAMP,
+        nullable=True,
+        server_default=db.func.current_timestamp()
     )
 
     def to_dict(self):
