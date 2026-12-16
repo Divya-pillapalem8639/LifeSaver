@@ -1,7 +1,7 @@
 
 from flask import Flask
 from flask_cors import CORS
-
+from flask_migrate import Migrate
 from app.config import Config
 from app.extentions import db
 
@@ -17,6 +17,7 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     db.init_app(app)
+    Migrate(app, db)
 
     CORS(
         app,
@@ -37,7 +38,7 @@ def create_app(test_config=None):
     from app.routes.health import health_bp
     from app.routes.donors import donors_bp
     from app.routes.database import database_bp
-
+    from app.models.donor import Donor
     app.register_blueprint(health_bp)
     app.register_blueprint(donors_bp)
     app.register_blueprint(database_bp)
