@@ -3,7 +3,7 @@ data "aws_ssm_parameter" "ubuntu_ami" {
 }
 
 resource "aws_iam_role" "ec2_role" {
-  name = "${var.project_name}-ec2-role"
+  name = "${var.project_name}-ec2-role-2026"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -17,7 +17,7 @@ resource "aws_iam_role" "ec2_role" {
   })
 
   tags = {
-    Name = "${var.project_name}-ec2-role"
+    Name = "${var.project_name}-ec2-role-2026"
   }
 }
 
@@ -27,7 +27,7 @@ resource "aws_iam_role_policy_attachment" "ssm" {
 }
 
 resource "aws_iam_instance_profile" "ec2_profile" {
-  name = "${var.project_name}-ec2-profile"
+  name = "${var.project_name}-ec2-profile-2026"
   role = aws_iam_role.ec2_role.name
 }
 
