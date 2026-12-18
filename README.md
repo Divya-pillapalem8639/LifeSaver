@@ -216,7 +216,7 @@ Pytest is used to test the Flask backend.
 - Database connectivity endpoint: Verified.
 - Docker image build: Verified.
 - GitHub Actions CI/CD pipeline: Successful.
-- End-to-end donor registration: Pending validation.
+- End-to-end donor registration: Verified.
 
 ## 10. Challenges and Troubleshooting
 
@@ -246,11 +246,9 @@ Some technical challenges encountered during development include:
 
 **Progress:** Updated the backend Dockerfile to include the migrations directory and verified the updated image locally. The updated code was pushed to GitHub and the CI/CD workflow succeeded.
 
-**Pending:** Production migration execution and end-to-end donor registration validation.
 
 ## 11. Future Enhancements
 
-- Complete production database migration and registration validation.
 - Implement improved application logging and monitoring.
 - Add automated database backup and recovery.
 - Improve application availability and scalability.
@@ -258,23 +256,57 @@ Some technical challenges encountered during development include:
 - Add automated security scanning to the CI/CD pipeline.
 - Improve application performance and user experience.
 
-## 12. Project Screenshots
+## 📸 Project Screenshots
 
-Screenshots will be added to document the implementation and deployment.
+This section showcases the LifeSaver application, AWS infrastructure, Docker containerization, Terraform deployment, and CI/CD pipeline.
 
-Planned screenshots:
+### 1. Application Screenshots
 
-- Application homepage.
-- Donor registration page.
-- Find donors page.
-- Login page.
-- AWS EC2 instance.
-- AWS VPC infrastructure.
-- Docker containers.
-- Terraform outputs.
-- Successful GitHub Actions workflow.
-- API health-check response.
+#### Home Page
+![LifeSaver Homepage](docs/screenshots/homepage.png)
 
+#### Donor Registration Page
+![Donor Registration](docs/screenshots/donor-registration.png)
+
+#### Find Donors Page
+![Find Donors](docs/screenshots/find-donors.png)
+
+#### Login Page
+![Login Page](docs/screenshots/login.png)
+
+#### User Dashboard
+![User Dashboard](docs/screenshots/dashboard.png)
+
+### 2. AWS Infrastructure
+
+#### EC2 Instance
+![EC2 Instance](docs/screenshots/ec2-instance.png)
+
+#### VPC Configuration
+![VPC Configuration](docs/screenshots/vpc-configuration.png)
+
+#### Security Group Configuration
+![Security Group](docs/screenshots/security-group.png)
+
+### 3. Docker Containerization
+
+#### Running Docker Containers
+![Docker Containers](docs/screenshots/docker-containers.png)
+
+### 4. Infrastructure as Code – Terraform
+
+#### Terraform Execution Output
+![Terraform Output](docs/screenshots/terraform-output.png)
+
+### 5. CI/CD Pipeline – GitHub Actions
+
+#### GitHub Actions Workflow
+![GitHub Actions CI/CD Pipeline](docs/screenshots/github-actions.png)
+
+### 6. API Health Check
+
+#### Backend API Health Check
+![API Health Check](docs/screenshots/api-health.png)
 ## 13. Learning Outcomes
 
 Through this project, I gained practical experience in:
