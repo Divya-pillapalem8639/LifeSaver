@@ -263,45 +263,42 @@ This section showcases the LifeSaver application, AWS infrastructure, Docker con
 ### 1. Application Screenshots
 
 #### Home Page
-![LifeSaver Homepage](docs/screenshots/homepage.png)
+![LifeSaver Homepage](docs/Screenshots/1-homepage.png)
 
 #### Donor Registration Page
-![Donor Registration](docs/screenshots/donor-registration.png)
+![Donor Registration](docs/Screenshots/2-registration.png)
 
 #### Find Donors Page
-![Find Donors](docs/screenshots/find-donors.png)
+![Find Donors](docs/Screenshots/3-finddonor.png)
 
 #### Login Page
-![Login Page](docs/screenshots/login.png)
+![Login Page](docs/Screenshots/4-loginpage.png)
 
 #### User Dashboard
-![User Dashboard](docs/screenshots/dashboard.png)
+![User Dashboard](docs/Screenshots/5-Dashboard.png)
 
 ### 2. AWS Infrastructure
 
 #### EC2 Instance
-![EC2 Instance](docs/screenshots/ec2-instance.png)
+![EC2 Instance](docs/Screenshots/6-ec2-running.png)
 
 #### VPC Configuration
-![VPC Configuration](docs/screenshots/vpc-configuration.png)
-
-#### Security Group Configuration
-![Security Group](docs/screenshots/security-group.png)
+![VPC Configuration](docs/Screenshots/7-vpc-architecture.png)
 
 ### 3. Docker Containerization
 
 #### Running Docker Containers
-![Docker Containers](docs/screenshots/docker-containers.png)
+![Docker Containers](docs/Screenshots/8-docker-containers.png)
 
 ### 4. Infrastructure as Code – Terraform
 
 #### Terraform Execution Output
-![Terraform Output](docs/screenshots/terraform-output.png)
+![Terraform Output](docs/Screenshots/10-terraform-output.png)
 
 ### 5. CI/CD Pipeline – GitHub Actions
 
 #### GitHub Actions Workflow
-![GitHub Actions CI/CD Pipeline](docs/screenshots/github-actions.png)
+![GitHub Actions CI/CD Pipeline](docs/screenshots/11-github-action.png)
 
 ### 6. API Health Check
 
