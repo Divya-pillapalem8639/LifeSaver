@@ -303,7 +303,7 @@ This section showcases the LifeSaver application, AWS infrastructure, Docker con
 ### 6. API Health Check
 
 #### Backend API Health Check
-![API Health Check](docs/screenshots/api-health.png)
+![API Health Check](Screenshots/9-api-health.png)
 ## 13. Learning Outcomes
 
 Through this project, I gained practical experience in:
