@@ -1,6 +1,9 @@
 
 const donorForm = document.getElementById("donorForm");
-
+const API_BASE_URL =
+    window.location.port === "5500"
+        ? "http://127.0.0.1:5000"
+        : "";
 if (donorForm) {
     donorForm.addEventListener("submit", async function (event) {
         event.preventDefault();
@@ -32,7 +35,7 @@ if (donorForm) {
 
         try {
             const response = await fetch(
-                "http://127.0.0.1:5000/api/donors",
+                `${API_BASE_URL}/api/donors`,
                 {
                     method: "POST",
                     headers: {

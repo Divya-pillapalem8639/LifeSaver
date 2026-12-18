@@ -21,29 +21,14 @@ resource "aws_internet_gateway" "lifesaver_igw" {
 }
 
 resource "aws_subnet" "public" {
-  count = length(var.public_subnet_cidrs)
-
   vpc_id                  = aws_vpc.lifesaver_vpc.id
-  cidr_block              = var.public_subnet_cidrs[count.index]
-  availability_zone       = data.aws_availability_zones.available.names[count.index]
+  cidr_block              = var.public_subnet_cidr
+  availability_zone       = data.aws_availability_zones.available.names[0]
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${var.project_name}-public-${count.index + 1}"
+    Name = "${var.project_name}-public"
     Tier = "Public"
-  }
-}
-
-resource "aws_subnet" "private_db" {
-  count = length(var.private_db_subnet_cidrs)
-
-  vpc_id            = aws_vpc.lifesaver_vpc.id
-  cidr_block        = var.private_db_subnet_cidrs[count.index]
-  availability_zone = data.aws_availability_zones.available.names[count.index]
-
-  tags = {
-    Name = "${var.project_name}-private-db-${count.index + 1}"
-    Tier = "Private-Database"
   }
 }
 
@@ -61,23 +46,6 @@ resource "aws_route_table" "public" {
 }
 
 resource "aws_route_table_association" "public" {
-  count = length(aws_subnet.public)
-
-  subnet_id      = aws_subnet.public[count.index].id
+  subnet_id      = aws_subnet.public.id
   route_table_id = aws_route_table.public.id
-}
-
-resource "aws_route_table" "private_db" {
-  vpc_id = aws_vpc.lifesaver_vpc.id
-
-  tags = {
-    Name = "${var.project_name}-private-db-rt"
-  }
-}
-
-resource "aws_route_table_association" "private_db" {
-  count = length(aws_subnet.private_db)
-
-  subnet_id      = aws_subnet.private_db[count.index].id
-  route_table_id = aws_route_table.private_db.id
 }

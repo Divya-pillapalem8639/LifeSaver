@@ -36,3 +36,12 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Terraform generated files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+/terraform/tfplan
+
+/backup-before-aws-simplification/

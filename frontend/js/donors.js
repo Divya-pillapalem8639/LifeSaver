@@ -1,4 +1,8 @@
 const searchForm = document.getElementById("searchForm");
+const API_BASE_URL =
+    window.location.port === "5500"
+        ? "http://127.0.0.1:5000"
+        : "";
 
 if (searchForm) {
     searchForm.addEventListener("submit", async function (event) {
@@ -27,7 +31,7 @@ if (searchForm) {
             });
 
             const response = await fetch(
-                `http://127.0.0.1:5000/api/donors?${params.toString()}`
+                `${API_BASE_URL}/api/donors?${params.toString()}`
             );
 
             const result = await response.json();

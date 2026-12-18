@@ -32,11 +32,10 @@ resource "aws_iam_instance_profile" "ec2_profile" {
 }
 
 resource "aws_instance" "lifesaver_ec2" {
-  ami                    = data.aws_ssm_parameter.ubuntu_ami.value
-  instance_type          = var.ec2_instance_type
-  subnet_id              = aws_subnet.public[0].id
-  vpc_security_group_ids = [aws_security_group.app_sg.id]
-
+  ami                         = data.aws_ssm_parameter.ubuntu_ami.value
+  instance_type               = var.ec2_instance_type
+  subnet_id                   = aws_subnet.public.id
+  vpc_security_group_ids      = [aws_security_group.app_sg.id]
   associate_public_ip_address = true
   iam_instance_profile        = aws_iam_instance_profile.ec2_profile.name
 
@@ -56,9 +55,10 @@ resource "aws_instance" "lifesaver_ec2" {
     #!/bin/bash
     set -eux
     apt-get update
-    apt-get install -y docker.io
+    apt-get install -y docker.io docker-compose-v2 git
     systemctl enable docker
     systemctl start docker
+    usermod -aG docker ubuntu
   EOF_USERDATA
 
   tags = {
